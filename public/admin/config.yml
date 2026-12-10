@@ -1,0 +1,18 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: settings
+    label: Site Settings
+    files:
+      - name: site
+        label: Placeholder Page
+        file: src/content/settings/site.json
+        format: json
+        fields:
+          - { label: Site Title, name: title, widget: string }
+          - { label: Message, name: message, widget: text }
