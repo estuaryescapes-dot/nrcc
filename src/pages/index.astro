@@ -1,37 +1,92 @@
 ---
-// Placeholder page so Netlify has something to build while the real site is made.
-// It's wired to the CMS (Site Settings → Placeholder Page) so Identity + Git Gateway
-// can be tested end to end before the rebuild starts.
-import site from '../content/settings/site.json';
+import Layout from '../layouts/Layout.astro';
+import { home, services, site, telHref } from '../lib/content.js';
 ---
 
-<!doctype html>
-<html lang="en-AU">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>{site.title}</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #0d1f27; color: #cad4d8; text-align: center; padding: 2rem; }
-      h1 { color: #fff; font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 1rem; }
-      p { font-size: 1.15rem; margin: 0; }
-    </style>
-  </head>
-  <body>
-    <!-- Send Netlify Identity invite/recovery links to the CMS. Must stay is:inline. -->
-    <script is:inline>
-      if (window.location.hash) {
-        var hash = window.location.hash;
-        if (hash.includes('invite_token=') || hash.includes('recovery_token=') || hash.includes('confirmation_token=')) {
-          window.location.href = '/admin/' + hash;
-        }
-      }
-    </script>
-    <main>
-      <h1>{site.title}</h1>
-      <p>{site.message}</p>
-    </main>
-  </body>
-</html>
+<Layout title={home.seo_title} description={home.seo_description}>
+  <div class="hero" id="top">
+    <div class="wrap">
+      <h1>{home.hero_heading}</h1>
+      <p>{home.hero_text}</p>
+      <a class="btn" href="#contact">{home.hero_button}</a><a class="btn ghost" href="#services">{home.hero_button_2}</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>{home.services_heading}</h2>
+      <p class="lead">{home.services_lead}</p>
+      <div class="grid">
+        {services.map((s) => (
+          <div class="card">
+            {s.icon && <div class="icon" aria-hidden="true">{s.icon}</div>}
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {home.steps?.length > 0 && (
+    <section class="alt" id="process">
+      <div class="wrap">
+        <h2>{home.process_heading}</h2>
+        <p class="lead">{home.process_lead}</p>
+        <div class="steps">
+          {home.steps.map((step) => (
+            <div class="step">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="about">
+    <div class="wrap two">
+      <div class="about-text">
+        <h2>{home.about_heading}</h2>
+        {home.about_text?.map((para) => <p>{para}</p>)}
+      </div>
+      {home.why_points?.length > 0 && (
+        <div class="card">
+          <h3>{home.why_heading}</h3>
+          <ul class="ticks">{home.why_points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="alt" id="contact">
+    <div class="wrap two">
+      <div class="info">
+        <h2>{home.contact_heading}</h2>
+        <p class="lead" style="margin-bottom:16px">{home.contact_lead}</p>
+        {site.location && <p><strong>Location:</strong> {site.location}</p>}
+        {site.phone && <p><strong>Phone:</strong> <a href={telHref(site.phone)}>{site.phone}</a></p>}
+        {site.email && <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      </div>
+
+      <!-- Netlify Forms: submissions appear in Netlify → Forms and are emailed via Form notifications -->
+      <form name="quote" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="quote" />
+        <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div><label>Name<input name="name" required autocomplete="name" /></label></div>
+        <div><label>Phone<input name="phone" type="tel" autocomplete="tel" /></label></div>
+        <div><label>Email<input name="email" type="email" required autocomplete="email" /></label></div>
+        <div>
+          <label>Type of job
+            <select name="type">
+              {home.job_types?.map((t) => <option>{t}</option>)}
+            </select>
+          </label>
+        </div>
+        <div><label>Details<textarea name="msg" rows="4"></textarea></label></div>
+        <button class="btn" type="submit">{home.form_button || 'Request a quote'}</button>
+      </form>
+    </div>
+  </section>
+</Layout>

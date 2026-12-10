@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, telHref } from '../lib/content.js';
+---
+
+<Layout title={`Thanks | ${site.business_name}`} noindex>
+  <section class="centred">
+    <div class="wrap">
+      <h2>Thanks — your request has been sent.</h2>
+      <p>We'll be in touch with a quote soon. If it's urgent, give us a call{site.phone && <> on <a href={telHref(site.phone)}>{site.phone}</a></>}.</p>
+      <a class="btn" href="/">Back to home</a>
+    </div>
+  </section>
+</Layout>

@@ -6,13 +6,78 @@ media_folder: public/images/uploads
 public_folder: /images/uploads
 
 collections:
+
+  # ── CONTACT DETAILS ────────────────────────────────────────────────────────
   - name: settings
-    label: Site Settings
+    label: Contact Details
     files:
       - name: site
-        label: Placeholder Page
+        label: Business & Contact Details
         file: src/content/settings/site.json
         format: json
         fields:
-          - { label: Site Title, name: title, widget: string }
-          - { label: Message, name: message, widget: text }
+          - { label: Business Name, name: business_name, widget: string }
+          - { label: Logo — first part (white), name: logo_main, widget: string, hint: "e.g. NR" }
+          - { label: Logo — second part (blue), name: logo_accent, widget: string, required: false, hint: "e.g. CC" }
+          - { label: Location, name: location, widget: string }
+          - { label: Phone, name: phone, widget: string, hint: "e.g. 0414 292 900 — also used for tap-to-call" }
+          - { label: Email, name: email, widget: string }
+          - { label: Website address, name: domain, widget: string, required: false }
+
+  # ── HOME PAGE ──────────────────────────────────────────────────────────────
+  - name: pages
+    label: Page Text
+    files:
+      - name: home
+        label: Home Page
+        file: src/content/pages/home.md
+        fields:
+          - { label: Google Title, name: seo_title, widget: string, hint: "Shown in the browser tab and Google results — about 50–60 characters" }
+          - { label: Google Description, name: seo_description, widget: text, hint: "Shown under the title in Google — about 140–160 characters" }
+          - { label: Top — Heading, name: hero_heading, widget: string }
+          - { label: Top — Intro, name: hero_text, widget: text }
+          - { label: Top — Main Button, name: hero_button, widget: string }
+          - { label: Top — Second Button, name: hero_button_2, widget: string }
+          - { label: Services — Heading, name: services_heading, widget: string }
+          - { label: Services — Intro, name: services_lead, widget: text }
+          - { label: How It Works — Heading, name: process_heading, widget: string }
+          - { label: How It Works — Intro, name: process_lead, widget: string }
+          - label: How It Works — Steps
+            name: steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Step Title, name: title, widget: string }
+              - { label: Step Text, name: text, widget: text }
+          - { label: About — Heading, name: about_heading, widget: string }
+          - label: About — Paragraphs
+            name: about_text
+            widget: list
+            field: { label: Paragraph, name: paragraph, widget: text }
+          - { label: Why Choose Us — Heading, name: why_heading, widget: string }
+          - label: Why Choose Us — Points
+            name: why_points
+            widget: list
+            field: { label: Point, name: point, widget: string }
+          - { label: Contact — Heading, name: contact_heading, widget: string }
+          - { label: Contact — Intro, name: contact_lead, widget: text }
+          - label: Quote Form — Job Types
+            name: job_types
+            widget: list
+            hint: "The options in the 'Type of job' dropdown"
+            field: { label: Job Type, name: type, widget: string }
+          - { label: Quote Form — Button Text, name: form_button, widget: string }
+
+  # ── SERVICES ───────────────────────────────────────────────────────────────
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: true
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { label: Service Name, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Icon, name: icon, widget: string, required: false, hint: "A single symbol or emoji, e.g. ⚙ or 📡" }
+      - { label: Display Order, name: order, widget: number, default: 9, hint: "1 = shown first" }

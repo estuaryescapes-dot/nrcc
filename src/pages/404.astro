@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/content.js';
+---
+
+<Layout title={`Page not found | ${site.business_name}`} noindex>
+  <section class="centred">
+    <div class="wrap">
+      <h2>Page not found</h2>
+      <p>That page doesn't exist. Head back to the home page to see our services or get a quote.</p>
+      <a class="btn" href="/">Back to home</a>
+    </div>
+  </section>
+</Layout>

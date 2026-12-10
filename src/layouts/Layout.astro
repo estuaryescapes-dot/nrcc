@@ -1,0 +1,94 @@
+---
+import { site, telHref } from '../lib/content.js';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = '', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// LocalBusiness structured data — built from Site Settings so it stays in sync
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.business_name,
+  description,
+  url: Astro.site?.toString(),
+  telephone: site.phone ? telHref(site.phone).replace('tel:', '') : undefined,
+  email: site.email || undefined,
+  address: { '@type': 'PostalAddress', addressLocality: 'Darwin', addressRegion: 'NT', addressCountry: 'AU' },
+  areaServed: { '@type': 'Place', name: 'Darwin, Northern Territory' },
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b2540" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_AU" />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+  <body>
+    <!-- Send Netlify Identity invite/recovery links to the CMS. Must stay is:inline. -->
+    <script is:inline>
+      if (window.location.hash) {
+        var hash = window.location.hash;
+        if (hash.includes('invite_token=') || hash.includes('recovery_token=') || hash.includes('confirmation_token=')) {
+          window.location.href = '/admin/' + hash;
+        }
+      }
+    </script>
+
+    <header>
+      <div class="wrap">
+        <a class="logo" href="/#top" aria-label={`${site.business_name} — home`}>{site.logo_main}<span>{site.logo_accent}</span></a>
+        <nav aria-label="Main">
+          <a href="/#services">Services</a>
+          <a href="/#process" class="nav-optional">How it works</a>
+          <a href="/#about" class="nav-optional">About</a>
+          <a href="/#contact" class="nav-contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>&copy; {new Date().getFullYear()} {site.business_name} · {site.location}</div>
+        <div>
+          {site.phone && <a href={telHref(site.phone)}>{site.phone}</a>}
+          {site.phone && site.email && ' · '}
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', function (user) {
+          if (!user) {
+            window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

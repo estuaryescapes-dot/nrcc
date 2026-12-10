@@ -1,4 +1,9 @@
 {
-  "title": "NRCC",
-  "message": "Our new website is on its way."
+  "logo_main": "NR",
+  "logo_accent": "CC",
+  "business_name": "NRCC",
+  "location": "Darwin, NT",
+  "phone": "0414 292 900",
+  "email": "hutcho@nrcc.com.au",
+  "domain": "nrcc.com.au"
 }
