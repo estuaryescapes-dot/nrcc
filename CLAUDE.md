@@ -31,6 +31,7 @@ Pages: `/` (single page, anchors #services #process #about #contact), `/thanks` 
 
 - Mobile: under 520px the header hides "How it works" and "About" and shows Contact as a button so it doesn't overflow.
 - Going live — DNS as found 18 Dec 2026: nameservers `ns1/ns2.hostpapa.com` (zone editable in HostPapa); A `@` → `66.102.133.24` (HostPapa cPanel server); `www` → `nrcc.com.au`; **MX `0 nrcc.com.au.`** — email is delivered to the bare domain, so its A record is also the mail server. Repointing `@` to Netlify without first moving the MX would break email. Order: add/confirm A `mail` → `66.102.133.24`, change MX to `mail.nrcc.com.au`, repoint anything else that targets `nrcc.com.au` (webmail etc.), update mail-app server names, wait out the MX TTL, then change A `@` to Netlify and `www` CNAME to the Netlify subdomain. Keep the HostPapa hosting plan — the email lives on it.
+- **Live DNS since 18 Dec 2026** (HostPapa zone): A `@` → `75.2.60.5` (Netlify load balancer, the only A on `@`); CNAME `www` → `nrcc-web.netlify.app`; A `mail` → `66.102.133.24`; MX `0 mail.nrcc.com.au` (TTL 14400); `webmail`, `ftp` and other cPanel A records → `66.102.133.24`, untouched; SPF TXT untouched. Netlify project: `nrcc-web`.
 
 ## Working from Cowork
 
