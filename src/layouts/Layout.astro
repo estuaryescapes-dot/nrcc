@@ -41,7 +41,8 @@ const schema = {
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_AU" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <!-- Netlify Identity widget loads only on /admin; public pages don't need it.
+         The floating "Powered by Netlify" badge is added by Netlify's servers on Free-plan projects, not by this code. -->
   </head>
   <body>
     <!-- Send Netlify Identity invite/recovery links to the CMS. Must stay is:inline. -->
@@ -80,15 +81,5 @@ const schema = {
         </div>
       </div>
     </footer>
-
-    <script is:inline>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', function (user) {
-          if (!user) {
-            window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
-          }
-        });
-      }
-    </script>
   </body>
 </html>
